@@ -50,7 +50,7 @@ window.Galeria = (function () {
 
       var img = document.createElement('img');
       img.src = p.portadaUrl;
-      img.alt = '';
+      img.alt = window.Datos.textoAlt(p);
       img.loading = 'lazy';
       img.decoding = 'async';
 

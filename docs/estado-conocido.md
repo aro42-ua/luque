@@ -181,7 +181,12 @@ no `workers.dev`). El razonamiento completo está en `docs/despliegue.md`.
 **Abierta a buscadores desde 2026-11-30**, por decisión de Ángel (Lidia ya cuenta
 con que lo está). Se quitaron a la vez `Disallow: /` de `robots.txt` y la cabecera
 `X-Robots-Tag: noindex` de `_headers`, y se añadió `sitemap.xml` y los metadatos
-del `<head>` de `index.html`. Falta darla de alta en Google Search Console.
+del `<head>` de `index.html`. Ángel la dio de alta en Google Search Console el
+2026-11-30: **el registro TXT `google-site-verification=…` del DNS de Cloudflare
+no se borra**, o Google pierde la verificación. La imagen para compartir en
+redes (`og:image`) es la portada de «Mi playa favorita», 1500×791; si algún día
+se quita ese proyecto, hay que cambiarla en `index.html`. Las portadas llevan
+texto alternativo (`Datos.textoAlt`).
 
 **La tipografía es Space Grotesk, bajo SIL Open Font License 1.1.** Hasta el
 2026-09-12 el sitio usaba tres versiones *Trial* de ABC Favorit (Dinamo),

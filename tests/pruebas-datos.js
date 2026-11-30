@@ -33,6 +33,16 @@ describe('Datos.establecer', function () {
     igual(Datos.PROYECTOS[0].portadaUrl, 'portada.jpg');
   });
 
+  /* El alt de las portadas alimenta a Google Imágenes. Es una función y no una
+     propiedad de `p`: `p` es lo que guarda el panel, y no debe cargar con derivados. */
+  prueba('textoAlt describe la portada y no añade nada al proyecto', function () {
+    var p = proyectoDeFotos('a');
+    p.titulo = 'La Boquerona';
+    Datos.establecer([p]);
+    igual(Datos.textoAlt(Datos.PROYECTOS[0]), 'La Boquerona, editorial de Lidia Luque');
+    igual(Object.keys(Datos.PROYECTOS[0]).indexOf('textoAlt'), -1);
+  });
+
   prueba('en un proyecto de vídeo, portadaUrl es el poster', function () {
     Datos.establecer([proyectoDeVideo('humo')]);
     igual(Datos.PROYECTOS[0].portadaUrl, 'p.jpg');
