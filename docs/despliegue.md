@@ -1162,3 +1162,23 @@ Comprobado contra `https://lidialuque.com` con cache-bust: el texto nuevo sale
 tres veces y el anterior ninguna; `/panel` sigue dando 302. **Sin comprobar:**
 cómo se ve en un navegador ni en un teléfono, donde el texto podría partir
 línea.
+
+### Abierta a buscadores (2026-11-30)
+
+**Desplegado el commit `c81c70b` de `main`**, versión
+`a8c0b0fa-d0e7-4325-81c4-3455864fcd15`. Entra el PR #57: `robots.txt` pasa a
+`Allow: /` con el sitemap, `_headers` ya no fija `X-Robots-Tag: noindex`, y
+`index.html` gana descripción, canonical, Open Graph, JSON-LD y un `h1` oculto.
+203 archivos exportados; `Uploaded 6 files (195 already uploaded)`.
+
+Comprobado contra `https://lidialuque.com` con cache-bust: `/robots.txt` nuevo,
+`/sitemap.xml` 200 `application/xml`, `/` sin `x-robots-tag` y con los cinco
+metadatos nuevos; `/panel/` sigue dando 302 hacia Access, y `/docs/…` y
+`/worker/…` siguen dando 302 a la portada.
+
+**Quedó un hueco, que corrige el PR #58:** el Worker estático pone `noindex`
+a mano en lo que sirve desde R2, y eso incluía las fotos de `/img/*`.
+`/contenido.json` sigue con `noindex`, que es lo correcto: son datos. Hasta
+desplegar el #58, las fotos no pueden salir en Google Imágenes.
+
+**Sin hacer:** dar de alta el dominio en Google Search Console y enviar el sitemap.
