@@ -378,6 +378,9 @@ equivalente, no dejarla sin más.
 
 ## Cerrada a los buscadores: hacen falta los dos, y no son lo mismo
 
+> **2026-11-30: ya no está cerrado.** Se quitaron los dos mecanismos a la vez. Lo que
+> sigue describiendo este apartado es cómo funcionaban y cómo volver a cerrar.
+
 El sitio está cerrado por dos mecanismos distintos, y **ninguno es redundante
 con el otro**. Quien quite uno creyendo que el otro lo cubre se queda sin la
 mitad de la protección y no se entera:
