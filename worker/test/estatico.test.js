@@ -169,12 +169,11 @@ test('lo que cae a los estáticos recibe la petición original, no una copia', a
   assert.equal(recibida, original);
 });
 
-/* _headers cierra el sitio entero a los buscadores con X-Robots-Tag, pero esa
-   regla no se aplica a lo que responde código de Worker -- es la misma
-   salvedad que explica por qué _redirects podría dejar de aplicarse--, así
-   que sin fijarla aquí a mano, contenido.json e img/* perderían el cierre a
-   buscadores en cuanto se sirvieran desde R2. */
-test('lo servido desde R2 sigue cerrado a buscadores', async () => {
+/* Desde que la web se abrió a buscadores (2026-11-30), contenido.json sigue
+   con noindex porque son datos, y las fotos no lo llevan para poder salir en
+   Google Imágenes. _headers no se aplica a lo que responde código de Worker,
+   así que esto lo decide index.js a mano. */
+test('contenido.json lleva noindex y las fotos no', async () => {
   const almacen = almacenFalso({
     'contenido.json': { cuerpo: '{}', tipo: 'application/json' },
     'img/a.jpg': { cuerpo: 'x', tipo: 'image/jpeg' }
@@ -184,7 +183,8 @@ test('lo servido desde R2 sigue cerrado a buscadores', async () => {
   const rImagen = await worker.fetch(new Request('https://x/img/a.jpg'), entornoCon(almacen, assetsFalso()));
 
   assert.equal(rContenido.headers.get('x-robots-tag'), 'noindex');
-  assert.equal(rImagen.headers.get('x-robots-tag'), 'noindex');
+  assert.equal(rImagen.status, 200);
+  assert.equal(rImagen.headers.get('x-robots-tag'), null);
 });
 
 /* H4: al arreglo del noindex le faltaba este camino. El 404 propio de /img/*
