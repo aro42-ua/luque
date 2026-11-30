@@ -178,11 +178,10 @@ sitio—, dejarla encendida lo dejaría alcanzable sin que Cloudflare Access
 pueda ponerse delante (Access sólo cubre nombres de host de una zona propia,
 no `workers.dev`). El razonamiento completo está en `docs/despliegue.md`.
 
-Sigue **cerrada a los buscadores** por `robots.txt` y por la cabecera
-`X-Robots-Tag: noindex`. Los dos motivos que la mantenían cerrada ya no
-valen: las fotos son las de Lidia, y desde el 2026-09-12 la tipografía tiene
-licencia. Abrirla es una decisión de Ángel y de Lidia, no algo que se haga
-de paso.
+**Abierta a buscadores desde 2026-11-30**, por decisión de Ángel (Lidia ya cuenta
+con que lo está). Se quitaron a la vez `Disallow: /` de `robots.txt` y la cabecera
+`X-Robots-Tag: noindex` de `_headers`, y se añadió `sitemap.xml` y los metadatos
+del `<head>` de `index.html`. Falta darla de alta en Google Search Console.
 
 **La tipografía es Space Grotesk, bajo SIL Open Font License 1.1.** Hasta el
 2026-09-12 el sitio usaba tres versiones *Trial* de ABC Favorit (Dinamo),

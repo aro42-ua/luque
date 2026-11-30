@@ -1,9 +1,7 @@
-# Acompaña al robots.txt y hace falta porque hacen cosas distintas: robots.txt
-# impide RASTREAR, esta cabecera impide INDEXAR. Sin ella, un enlace externo a
-# una URL nuestra basta para que un buscador la liste sin haberla leido nunca.
-# Los dos se quitan a la vez el dia que la web se pueda anunciar.
-/*
-  X-Robots-Tag: noindex
+# Desde 2026-11-30 la web esta abierta a buscadores: aqui ya no hay
+# X-Robots-Tag: noindex y robots.txt ya no tiene Disallow. Para volver a cerrarla
+# hacen falta las dos cosas a la vez (robots.txt impide RASTREAR, la cabecera
+# impide INDEXAR). /panel y /api siguen detras de Cloudflare Access.
 
 # Las tipografias no cambian nunca: se cachean un año.
 #

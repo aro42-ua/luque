@@ -1,8 +1,6 @@
-# Los doce proyectos son de relleno y las tipografias son de prueba.
-# Hasta que entren los trabajos reales y su licencia, la web no se rastrea.
-# Este archivo por si solo no basta: impide rastrear, no impide indexar. Quien
-# cierra la indexacion es la cabecera X-Robots-Tag: noindex del archivo
-# _headers. Se quitan los dos a la vez: ese es el gesto deliberado de decir
-# "ya se puede anunciar".
+# Web abierta a buscadores desde 2026-11-30. Los dos cierres (este archivo y la
+# cabecera X-Robots-Tag: noindex de _headers) se quitaron a la vez.
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://lidialuque.com/sitemap.xml
