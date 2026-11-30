@@ -1182,3 +1182,18 @@ a mano en lo que sirve desde R2, y eso incluía las fotos de `/img/*`.
 desplegar el #58, las fotos no pueden salir en Google Imágenes.
 
 **Sin hacer:** dar de alta el dominio en Google Search Console y enviar el sitemap.
+
+### Las fotos, indexables (2026-11-30, segundo)
+
+**Desplegado el commit `8e64828` de `main`**, versión
+`0b04f57d-963b-4a44-9ca2-24db4ffb7626` (la anterior fue `a8c0b0fa`, sobre
+`c81c70b`). Entra el PR #58: el Worker estático deja de poner `noindex` en las
+fotos servidas desde R2. 203 archivos exportados; `Uploaded 4 files (197
+already uploaded)`.
+
+Comprobado contra `https://lidialuque.com` con cache-bust: una portada real de
+`/img/` da 200 `image/jpeg` sin `x-robots-tag`; `/img/no-existe.jpg` da 404 con
+`noindex`; `/contenido.json` sigue con `noindex`; `/` sin él; `robots.txt` con
+`Allow: /` y el sitemap; `/panel/` sigue dando 302.
+
+**Sin hacer:** dar de alta el dominio en Google Search Console y enviar el sitemap.
