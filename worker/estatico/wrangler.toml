@@ -35,10 +35,8 @@ preview_urls = false
 # conviven en el mismo dominio y comparten origen, que es lo que evita el CORS
 # entre el panel y su API.
 #
-# Mudar de dominio NO es anunciar la web: el robots.txt y la cabecera
-# X-Robots-Tag: noindex del bloque 1 siguen puestos y no se tocan aquí. Se
-# quitan los dos a la vez el día que entren los trabajos reales y las
-# tipografías con licencia.
+# Desde el 2026-11-30 la web está abierta a buscadores: robots.txt ya no tiene
+# Disallow y _headers ya no fija X-Robots-Tag: noindex.
 [[routes]]
 pattern = "lidialuque.com/*"
 zone_name = "lidialuque.com"

@@ -24,11 +24,12 @@ const PREFIJO_IMAGEN = '/img/';
    `DELETE /img/foto.jpg` respondían 200 con el cuerpo entero. */
 const METODOS = ['GET', 'HEAD'];
 
-/* `_headers` fija X-Robots-Tag para todo el sitio, pero NO se aplica a lo que
-   responde código de Worker —la misma salvedad de Cloudflare que obliga a
-   acotar `run_worker_first`—. Así que va en TODA respuesta propia, incluidos
-   los 404, los 405 y los 502: si no, son agujeros en el cierre a buscadores
-   que sólo se ven mirando cabecera por cabecera. */
+/* Desde el 2026-11-30 la web está abierta a buscadores y `_headers` ya no fija
+   X-Robots-Tag. Aquí se sigue poniendo `noindex` en `contenido.json` (son datos,
+   no una página) y en los errores propios (404, 405, 502). Las fotos servidas
+   bien NO lo llevan: en una web de fotografía tienen que poder salir en Google
+   Imágenes. Ojo: `_headers` no se aplica a lo que responde código de Worker,
+   así que lo que se quiera aquí se pone a mano. */
 function cabecerasPropias(extra = {}) {
   return { 'x-robots-tag': 'noindex', ...extra };
 }
@@ -100,11 +101,12 @@ async function servirDesdeR2(peticion, entorno, ruta) {
 
   if (!objeto) return null;
 
-  const cabeceras = cabecerasPropias({
+  const comunes = {
     'content-type': tipo,
     'cache-control': cacheDe(ruta),
     'x-content-type-options': 'nosniff'
-  });
+  };
+  const cabeceras = ruta === RUTA_CONTENIDO ? cabecerasPropias(comunes) : comunes;
   /* `httpEtag` viene ya entrecomillado, que es como lo espera If-None-Match. */
   if (objeto.httpEtag) cabeceras.etag = objeto.httpEtag;
 
