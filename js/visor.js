@@ -209,7 +209,7 @@ window.Visor = (function () {
       b.setAttribute('aria-label', 'Pieza ' + (i + 1) + ' de ' + piezas().length);
       var img = document.createElement('img');
       img.src = proyecto.piezas[i].miniatura || ruta;   // se ven a 52px: pedirlas enteras eran 745 KB cada una
-      img.alt = '';
+      img.alt = proyecto.titulo + ', pieza ' + (i + 1) + ' de ' + piezas().length;
       img.loading = 'lazy';
       b.appendChild(img);
       b.addEventListener('click', function () {

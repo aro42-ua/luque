@@ -26,6 +26,19 @@ window.Datos = (function () {
     });
   }
 
+  /* Texto alternativo de la portada de un proyecto, para Google Imágenes y los
+     lectores de pantalla. Es una función y no una propiedad de `p` a propósito:
+     `p` es lo que el panel guarda, y no debe cargar con datos derivados. */
+  var TIPOS_ALT = {
+    'foto-stills': 'foto de stills',
+    'editorial': 'editorial',
+    'videoclip': 'videoclip',
+    'cortometraje': 'cortometraje'
+  };
+  function textoAlt(p) {
+    return p.titulo + ', ' + (TIPOS_ALT[p.categoria] || p.categoria) + ' de Lidia Luque';
+  }
+
   function porId(id) {
     for (var i = 0; i < PROYECTOS.length; i++) {
       if (PROYECTOS[i].id === id) return PROYECTOS[i];
@@ -42,6 +55,7 @@ window.Datos = (function () {
     PROYECTOS: PROYECTOS,
     establecer: establecer,
     porId: porId,
+    textoAlt: textoAlt,
     porCategoria: porCategoria
   };
 })();

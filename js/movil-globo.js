@@ -167,7 +167,7 @@ window.MovilGlobo = (function () {
         boton.setAttribute('aria-label', 'Abrir el proyecto ' + p.titulo);
 
         var img = document.createElement('img');
-        img.alt = '';
+        img.alt = window.Datos.textoAlt(p);
         img.decoding = 'async';
         img.draggable = false;
         img.src = miniaturaDe(p.portadaUrl);
@@ -527,7 +527,7 @@ window.MovilGlobo = (function () {
         b.style.width = f.ancho.toFixed(1) + 'px';
         b.style.height = f.alto.toFixed(1) + 'px';
         var img = document.createElement('img');
-        img.alt = '';
+        img.alt = p.titulo + ', foto ' + (k + 1) + ' de ' + p.piezas.length;
         img.decoding = 'async';
         img.draggable = false;
         img.src = pieza.miniatura || pieza.url;
